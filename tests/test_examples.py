@@ -32,7 +32,15 @@ def _blocks(language: str) -> list[str]:
 
 def test_quickstart_output_matches_readme() -> None:
     completed = subprocess.run(  # noqa: S603
-        [sys.executable, "-W", "error", str(QUICKSTART)],
+        [
+            sys.executable,
+            "-W",
+            "error",
+            # opentelemetry-api>=1.46 deprecates opentelemetry._logs, which agent-framework-core 1.20 still imports.
+            "-W",
+            "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning",
+            str(QUICKSTART),
+        ],
         capture_output=True,
         text=True,
         check=True,
